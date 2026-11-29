@@ -1,259 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ali Kasrawy · Flutter Developer</title>
-<meta name="description" content="Ali Kasrawy – Flutter Developer building fast, clean cross-platform mobile apps for Android & iOS. Open to freelance projects.">
-<meta property="og:title" content="Ali Kasrawy · Flutter Developer">
-<meta property="og:description" content="Cross-platform mobile apps with Flutter, BLoC, Firebase & Supabase. Open to freelance projects.">
-<meta property="og:image" content="https://github.com/ali4hassan9ali2022.png">
-<link rel="icon" href="https://github.com/ali4hassan9ali2022.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0a0d14;
-    --bg-2: #10141e;
-    --card: #141a26;
-    --line: #232b3b;
-    --text: #e8ecf3;
-    --muted: #97a1b3;
-    --accent: #38bdf8;
-    --accent-2: #2563eb;
-    --radius: 16px;
-  }
-  :root[data-theme="light"] {
-    --bg: #f7f8fb;
-    --bg-2: #ffffff;
-    --card: #ffffff;
-    --line: #e3e7ef;
-    --text: #0f1623;
-    --muted: #5a6476;
-    --accent: #0284c7;
-    --accent-2: #2563eb;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-    background: var(--bg); color: var(--text);
-    line-height: 1.6; -webkit-font-smoothing: antialiased;
-    transition: background .3s, color .3s;
-  }
-  a { color: inherit; text-decoration: none; }
-  img { max-width: 100%; display: block; }
-  .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
-  section { padding: 96px 0; }
-  .eyebrow { color: var(--accent); font-weight: 600; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; }
-  h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; margin: 8px 0 14px; }
-  .lead { color: var(--muted); max-width: 640px; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ali Kasrawy · Flutter Developer</title>
+  <meta name="description" content="Ali Kasrawy – Flutter Developer building fast, clean cross-platform mobile apps for Android & iOS. Open to freelance projects.">
+  <meta name="theme-color" content="#0a0d14">
+  <meta property="og:title" content="Ali Kasrawy · Flutter Developer">
+  <meta property="og:description" content="Cross-platform mobile apps with Flutter, BLoC, Firebase & Supabase. Open to freelance projects.">
+  <meta property="og:image" content="https://github.com/ali4hassan9ali2022.png">
+  <meta property="og:url" content="https://ali4hassan9ali2022.github.io/">
+  <link rel="icon" href="https://github.com/ali4hassan9ali2022.png">
 
-  /* ---------- Nav ---------- */
-  nav {
-    position: sticky; top: 0; z-index: 50;
-    background: color-mix(in srgb, var(--bg) 80%, transparent);
-    backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
-  }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .logo { font-weight: 800; font-size: 1.1rem; letter-spacing: -.02em; }
-  .logo span { color: var(--accent); }
-  .links { display: flex; gap: 28px; align-items: center; }
-  .links a { color: var(--muted); font-size: .95rem; font-weight: 500; transition: color .2s; }
-  .links a:hover { color: var(--text); }
-  .icon-btn {
-    width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--card); color: var(--text); display: grid; place-items: center; cursor: pointer;
-  }
-  .icon-btn svg { width: 18px; height: 18px; }
-  .menu-btn { display: none; }
+  <!-- Apply saved / system theme before paint (prevents a flash) -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 
-  /* ---------- Hero ---------- */
-  .hero { padding: 88px 0 96px; position: relative; overflow: hidden; }
-  .hero::before {
-    content: ""; position: absolute; inset: -40% -10% auto auto; width: 620px; height: 620px;
-    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%);
-    pointer-events: none;
-  }
-  .hero .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; position: relative; }
-  .badge {
-    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
-    border: 1px solid var(--line); background: var(--card); font-size: .85rem; color: var(--muted);
-  }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.18); }
-  .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; margin: 22px 0 18px; }
-  .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero p { color: var(--muted); font-size: 1.1rem; max-width: 560px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px;
-    font-weight: 600; font-size: .95rem; transition: transform .2s, box-shadow .2s, background .2s;
-  }
-  .btn svg { width: 18px; height: 18px; }
-  .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #fff; }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px var(--accent); }
-  .btn-ghost { border: 1px solid var(--line); background: var(--card); }
-  .btn-ghost:hover { border-color: var(--accent); }
-  .socials { display: flex; gap: 10px; margin-top: 26px; }
-  .socials a { width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; transition: border-color .2s, transform .2s; }
-  .socials a:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .socials svg { width: 19px; height: 19px; fill: currentColor; }
-
-  .photo-card { position: relative; justify-self: center; }
-  .photo {
-    width: min(320px, 70vw); aspect-ratio: 1; border-radius: 28px; overflow: hidden;
-    border: 1px solid var(--line); background: var(--card);
-    box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--accent) 60%, transparent);
-  }
-  .photo img { width: 100%; height: 100%; object-fit: cover; }
-  .float {
-    position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-    padding: 10px 14px; font-size: .85rem; font-weight: 600; display: flex; align-items: center; gap: 8px;
-    box-shadow: 0 12px 30px -12px rgba(0,0,0,.4);
-  }
-  .float small { display: block; color: var(--muted); font-weight: 500; font-size: .75rem; }
-  .f1 { left: -28px; bottom: 34px; }
-  .f2 { right: -22px; top: 26px; }
-  .f-ico { font-size: 1.3rem; }
-
-  /* ---------- Stats ---------- */
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
-  .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
-  .stat b { font-size: 1.8rem; font-weight: 800; display: block; }
-  .stat span { color: var(--muted); font-size: .9rem; }
-
-  /* ---------- Services ---------- */
-  .alt { background: var(--bg-2); border-block: 1px solid var(--line); }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px;
-    transition: transform .25s, border-color .25s;
-  }
-  .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
-  .card .ico {
-    width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 1.35rem;
-    background: color-mix(in srgb, var(--accent) 14%, transparent); margin-bottom: 16px;
-  }
-  .card h3 { font-size: 1.08rem; margin-bottom: 6px; }
-  .card p { color: var(--muted); font-size: .95rem; }
-
-  /* ---------- Projects ---------- */
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-  .filter {
-    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card);
-    color: var(--muted); font: inherit; font-size: .9rem; font-weight: 500; cursor: pointer; transition: all .2s;
-  }
-  .filter.active, .filter:hover { color: var(--text); border-color: var(--accent); }
-  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 28px; }
-  .project {
-    background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
-    display: flex; flex-direction: column; transition: transform .25s, border-color .25s;
-  }
-  .project:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
-  .project.hide { display: none; }
-  .cover {
-    height: 150px; display: flex; align-items: center; justify-content: center; position: relative;
-    font-size: 3.2rem;
-  }
-  .cover .label {
-    position: absolute; top: 14px; left: 14px; font-size: .75rem; font-weight: 600; padding: 4px 10px;
-    border-radius: 999px; background: rgba(0,0,0,.35); color: #fff; backdrop-filter: blur(6px);
-  }
-  .c1 { background: linear-gradient(135deg, #0ea5e9, #6366f1); }
-  .c2 { background: linear-gradient(135deg, #f43f5e, #f59e0b); }
-  .c3 { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
-  .c4 { background: linear-gradient(135deg, #10b981, #0ea5e9); }
-  .c5 { background: linear-gradient(135deg, #f97316, #ef4444); }
-  .c6 { background: linear-gradient(135deg, #22c55e, #84cc16); }
-  .c7 { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
-  .project .body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-  .project h3 { font-size: 1.15rem; }
-  .project p { color: var(--muted); font-size: .95rem; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-  .tag { font-size: .78rem; padding: 4px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
-  .p-links { display: flex; gap: 16px; margin-top: auto; padding-top: 8px; }
-  .p-links a { color: var(--accent); font-weight: 600; font-size: .9rem; display: inline-flex; align-items: center; gap: 6px; }
-  .p-links a:hover { text-decoration: underline; }
-  .p-links svg { width: 16px; height: 16px; fill: currentColor; }
-  .p-links .na { color: var(--muted); font-size: .88rem; }
-
-  /* ---------- Skills ---------- */
-  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
-  .skill-box h3 { font-size: 1rem; margin-bottom: 14px; display: flex; gap: 8px; align-items: center; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-size: .88rem; }
-
-  /* ---------- Experience ---------- */
-  .timeline { margin-top: 40px; position: relative; padding-left: 28px; }
-  .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
-  .tl-item { position: relative; margin-bottom: 28px; }
-  .tl-item::before {
-    content: ""; position: absolute; left: -28px; top: 6px; width: 16px; height: 16px; border-radius: 50%;
-    background: var(--bg); border: 3px solid var(--accent);
-  }
-  .tl-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
-  .tl-head h3 { font-size: 1.12rem; }
-  .tl-date { color: var(--accent); font-size: .9rem; font-weight: 600; }
-  .tl-org { color: var(--muted); font-size: .95rem; margin: 2px 0 10px; }
-  .tl-item ul { padding-left: 18px; color: var(--muted); }
-  .tl-item li { margin-bottom: 4px; }
-
-  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
-  .edu .card h3 { font-size: 1rem; }
-  .cert-list { list-style: none; display: grid; gap: 8px; margin-top: 4px; }
-  .cert-list li { color: var(--muted); font-size: .92rem; display: flex; gap: 8px; }
-  .cert-list li::before { content: "✓"; color: var(--accent); font-weight: 700; }
-
-  /* ---------- Contact ---------- */
-  .contact-box {
-    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--card)), var(--card));
-    border: 1px solid var(--line); border-radius: 24px; padding: 56px 40px; text-align: center;
-  }
-  .contact-box .lead { margin: 0 auto; }
-  .contact-box .cta { justify-content: center; }
-
-  footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-
-  /* ---------- Reveal ---------- */
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
-
-  /* ---------- Responsive ---------- */
-  @media (max-width: 900px) {
-    .hero .hero-grid { grid-template-columns: 1fr; text-align: center; }
-    .hero p { margin-inline: auto; }
-    .cta, .socials { justify-content: center; }
-    .photo-card { order: -1; }
-    .f1 { left: -10px; } .f2 { right: -10px; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .grid-3, .skills { grid-template-columns: 1fr 1fr; }
-    .projects { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 720px) {
-    section { padding: 72px 0; }
-    .menu-btn { display: grid; }
-    .links {
-      position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0;
-      background: var(--bg-2); border-bottom: 1px solid var(--line); display: none; padding: 8px 0;
-    }
-    .links.open { display: flex; }
-    .links a { padding: 12px 16px; width: 100%; }
-    .grid-3, .skills, .edu { grid-template-columns: 1fr; }
-    .contact-box { padding: 40px 20px; }
-    .float { display: none; }
-  }
-</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor-glow" aria-hidden="true"></div>
 
 <!-- ================= NAV ================= -->
 <nav>
   <div class="wrap">
-    <a href="#home" class="logo">Ali<span>.</span>dev</a>
-    <div style="display:flex;gap:12px;align-items:center;position:static">
+    <a href="#home" class="logo"><span class="logo-mark">A</span><span class="logo-text">Ali<span>.</span>dev</span></a>
+    <div class="nav-right">
       <div class="links" id="links">
         <a href="#services">Services</a>
         <a href="#projects">Projects</a>
@@ -261,10 +44,19 @@
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
       </div>
-      <button class="icon-btn" id="themeBtn" aria-label="Toggle light / dark mode">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <button class="icon-btn" id="themeBtn" aria-label="Switch theme">
+        <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <mask id="moon-cut">
+            <rect x="0" y="0" width="24" height="24" fill="#fff"/>
+            <circle class="moon-mask" cx="17" cy="7" r="6" fill="#000"/>
+          </mask>
+          <circle class="sun-core" cx="12" cy="12" r="6" fill="currentColor" mask="url(#moon-cut)" stroke="none"/>
+          <g class="rays">
+            <path d="M12 1.5v2M12 20.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M1.5 12h2M20.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>
+          </g>
+        </svg>
       </button>
-      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
@@ -273,12 +65,20 @@
 
 <!-- ================= HERO ================= -->
 <header class="hero" id="home">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
+
   <div class="wrap hero-grid">
     <div>
-      <span class="badge"><span class="dot"></span>Available for freelance projects</span>
-      <h1>Hi, I'm Ali 👋<br>I build <span class="grad">mobile apps</span> with Flutter.</h1>
-      <p>Flutter Developer building fast, clean, cross-platform apps for Android &amp; iOS — from beautiful UI to Firebase, Supabase, and REST API backends.</p>
-      <div class="cta">
+      <span class="badge enter d1"><span class="dot"></span>Available for freelance projects</span>
+      <h1 class="enter d2">
+        Hi, I'm Ali <span class="wave">👋</span><br>
+        I build <span class="typed-wrap"><span class="grad" id="typed">mobile apps</span><span class="caret" aria-hidden="true"></span></span><br>
+        with Flutter.
+      </h1>
+      <p class="enter d3">Flutter Developer building fast, clean, cross-platform apps for Android &amp; iOS — from beautiful UI to Firebase, Supabase, and REST API backends.</p>
+      <div class="cta enter d4">
         <a class="btn btn-primary" href="#contact">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           Let's work together
@@ -288,7 +88,7 @@
           Download CV
         </a>
       </div>
-      <div class="socials">
+      <div class="socials enter d5">
         <a href="https://github.com/ali4hassan9ali2022" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
         <a href="https://www.linkedin.com/in/ali-kasrawy-19bab8294/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.3 18H5.7V9.8h2.6V18zM7 8.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM18.3 18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.1V18H10.1V9.8h2.5v1.1c.4-.7 1.2-1.4 2.5-1.4 2.7 0 3.2 1.8 3.2 4.1V18z"/></svg></a>
         <a href="https://wa.me/201062683831" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1z"/></svg></a>
@@ -296,36 +96,47 @@
       </div>
     </div>
 
-    <div class="photo-card">
-      <div class="photo"><img src="https://github.com/ali4hassan9ali2022.png?size=640" alt="Ali Kasrawy"></div>
+    <div class="photo-card enter">
+      <div class="ring" aria-hidden="true"></div>
+      <div class="photo"><img src="https://github.com/ali4hassan9ali2022.png?size=640" alt="Ali Kasrawy" width="330" height="330"></div>
       <div class="float f1"><span class="f-ico">📱</span><div>8 apps built<small>Android &amp; iOS</small></div></div>
       <div class="float f2"><span class="f-ico">💙</span><div>Flutter &amp; Dart<small>BLoC · Clean Arch</small></div></div>
     </div>
   </div>
 
   <div class="wrap">
-    <div class="stats reveal">
-      <div class="stat"><b>1+</b><span>Year of professional experience</span></div>
-      <div class="stat"><b>8</b><span>Apps built with Flutter</span></div>
-      <div class="stat"><b>1</b><span>Client app delivered to production</span></div>
+    <div class="stats enter d6">
+      <div class="stat"><b><span data-count="1" data-suffix="+">1+</span></b><span>Year of professional experience</span></div>
+      <div class="stat"><b><span data-count="8">8</span></b><span>Apps built with Flutter</span></div>
+      <div class="stat"><b><span data-count="1">1</span></b><span>Client app delivered to production</span></div>
       <div class="stat"><b>AR / EN</b><span>Bilingual apps with RTL support</span></div>
     </div>
   </div>
 </header>
 
+<!-- ================= TECH MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Flutter</span><span>Dart</span><span>BLoC / Cubit</span><span>Provider</span><span>Clean Architecture</span><span>Firebase</span><span>Supabase</span><span>REST APIs</span><span>Dio</span><span>SQLite</span><span>GoRouter</span><span>GetIt</span><span>Git &amp; GitHub</span>
+    <span>Flutter</span><span>Dart</span><span>BLoC / Cubit</span><span>Provider</span><span>Clean Architecture</span><span>Firebase</span><span>Supabase</span><span>REST APIs</span><span>Dio</span><span>SQLite</span><span>GoRouter</span><span>GetIt</span><span>Git &amp; GitHub</span>
+  </div>
+</div>
+
 <!-- ================= SERVICES ================= -->
 <section class="alt" id="services">
   <div class="wrap">
-    <div class="eyebrow">What I do</div>
-    <h2>Services</h2>
-    <p class="lead">I help startups and businesses turn ideas into production-ready mobile apps.</p>
-    <div class="grid-3">
-      <div class="card reveal"><div class="ico">📱</div><h3>Cross-Platform Apps</h3><p>Android &amp; iOS apps from a single Flutter codebase — faster to build and easier to maintain.</p></div>
-      <div class="card reveal"><div class="ico">🎨</div><h3>UI from Figma</h3><p>Pixel-perfect, responsive interfaces with smooth animations, dark mode, and Arabic RTL support.</p></div>
-      <div class="card reveal"><div class="ico">🔥</div><h3>Firebase &amp; Supabase</h3><p>Authentication, real-time databases, and file storage — set up and connected to your app.</p></div>
-      <div class="card reveal"><div class="ico">🔌</div><h3>API Integration</h3><p>Connect your app to any REST API with clean error handling, caching, and loading states.</p></div>
-      <div class="card reveal"><div class="ico">🧱</div><h3>Clean Architecture</h3><p>Scalable code with BLoC, Clean Architecture, and dependency injection that's easy to grow.</p></div>
-      <div class="card reveal"><div class="ico">🛠️</div><h3>Fixes &amp; New Features</h3><p>Bug fixes, performance improvements, and new features for your existing Flutter app.</p></div>
+    <div class="reveal">
+      <div class="eyebrow">What I do</div>
+      <h2>Services</h2>
+      <p class="lead">I help startups and businesses turn ideas into production-ready mobile apps.</p>
+    </div>
+    <div class="grid-3" data-stagger>
+      <div class="card"><div class="ico">📱</div><h3>Cross-Platform Apps</h3><p>Android &amp; iOS apps from a single Flutter codebase — faster to build and easier to maintain.</p></div>
+      <div class="card"><div class="ico">🎨</div><h3>UI from Figma</h3><p>Pixel-perfect, responsive interfaces with smooth animations, dark mode, and Arabic RTL support.</p></div>
+      <div class="card"><div class="ico">🔥</div><h3>Firebase &amp; Supabase</h3><p>Authentication, real-time databases, and file storage — set up and connected to your app.</p></div>
+      <div class="card"><div class="ico">🔌</div><h3>API Integration</h3><p>Connect your app to any REST API with clean error handling, caching, and loading states.</p></div>
+      <div class="card"><div class="ico">🧱</div><h3>Clean Architecture</h3><p>Scalable code with BLoC, Clean Architecture, and dependency injection that's easy to grow.</p></div>
+      <div class="card"><div class="ico">🛠️</div><h3>Fixes &amp; New Features</h3><p>Bug fixes, performance improvements, and new features for your existing Flutter app.</p></div>
     </div>
   </div>
 </section>
@@ -333,54 +144,56 @@
 <!-- ================= PROJECTS ================= -->
 <section id="projects">
   <div class="wrap">
-    <div class="eyebrow">Portfolio</div>
-    <h2>Featured Projects</h2>
-    <p class="lead">A selection of apps I've built — from a full e-commerce system to client work.</p>
-
-    <div class="filters" role="tablist">
-      <button class="filter active" data-f="all">All</button>
-      <button class="filter" data-f="firebase">Firebase</button>
-      <button class="filter" data-f="supabase">Supabase</button>
-      <button class="filter" data-f="api">REST API</button>
-      <button class="filter" data-f="offline">Offline</button>
+    <div class="reveal">
+      <div class="eyebrow">Portfolio</div>
+      <h2>Featured Projects</h2>
+      <p class="lead">A selection of apps I've built — from a full e-commerce system to client work.</p>
     </div>
 
-    <div class="projects">
-      <article class="project reveal" data-cat="supabase">
-        <div class="cover c1"><span class="label">E-commerce · 2 apps</span>🛒</div>
+    <div class="filters reveal" role="tablist" aria-label="Filter projects">
+      <button class="filter active" data-f="all" role="tab" aria-selected="true">All</button>
+      <button class="filter" data-f="firebase" role="tab" aria-selected="false">Firebase</button>
+      <button class="filter" data-f="supabase" role="tab" aria-selected="false">Supabase</button>
+      <button class="filter" data-f="api" role="tab" aria-selected="false">REST API</button>
+      <button class="filter" data-f="offline" role="tab" aria-selected="false">Offline</button>
+    </div>
+
+    <div class="projects" data-stagger>
+      <article class="project" data-cat="supabase">
+        <div class="cover c1"><span class="label">E-commerce · 2 apps</span><span class="emoji">🛒</span></div>
         <div class="body">
           <h3>ShopSmart — E-commerce System</h3>
           <p>A customer shopping app and an admin app sharing one Supabase backend. Customers browse, search, add to cart &amp; wishlist, check out, and track orders. Admins add and edit products with image upload.</p>
           <div class="tags"><span class="tag">Flutter</span><span class="tag">BLoC</span><span class="tag">Supabase</span><span class="tag">GoRouter</span><span class="tag">Storage</span></div>
           <div class="p-links">
-            <a href="https://github.com/ali4hassan9ali2022/Ecommerce" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Customer App</a>
-            <a href="https://github.com/ali4hassan9ali2022/e_commerce_admin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Admin App</a>
+            <a href="https://github.com/ali4hassan9ali2022/Ecommerce" target="_blank" rel="noopener">Customer App <span>→</span></a>
+            <a href="https://github.com/ali4hassan9ali2022/e_commerce_admin" target="_blank" rel="noopener">Admin App <span>→</span></a>
           </div>
         </div>
       </article>
 
-      <article class="project reveal" data-cat="firebase api">
-        <div class="cover c2"><span class="label">Entertainment</span>🎬</div>
+      <article class="project" data-cat="firebase api">
+        <div class="cover c2"><span class="label">Entertainment</span><span class="emoji">🎬</span></div>
         <div class="body">
           <h3>Movies App</h3>
           <p>Discover movies with a featured carousel, browse by genre, search, movie details with similar suggestions, watch history, and full Arabic / English support.</p>
           <div class="tags"><span class="tag">Clean Architecture</span><span class="tag">BLoC</span><span class="tag">Firebase</span><span class="tag">Dio</span><span class="tag">GetIt</span></div>
-          <div class="p-links"><a href="https://github.com/ali4hassan9ali2022/Movies" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Source Code</a></div>
+          <div class="p-links"><a href="https://github.com/ali4hassan9ali2022/Movies" target="_blank" rel="noopener">Source Code <span>→</span></a></div>
         </div>
       </article>
 
-      <article class="project reveal" data-cat="firebase">
-        <div class="cover c3"><span class="label">Productivity</span>📅</div>
+      <article class="project" data-cat="firebase">
+        <div class="cover c3"><span class="label">Productivity</span><span class="emoji">📅</span></div>
         <div class="body">
           <h3>Evently — Event Management</h3>
           <p>Create, edit, and delete events by category, save favorites, and sign in with Google. Includes dark mode and Arabic / English localization.</p>
           <div class="tags"><span class="tag">Provider</span><span class="tag">Firebase Auth</span><span class="tag">Firestore</span><span class="tag">Google Sign-In</span></div>
-          <div class="p-links"><a href="https://github.com/ali4hassan9ali2022/Evently" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Source Code</a></div>
+          <div class="p-links"><a href="https://github.com/ali4hassan9ali2022/Evently" target="_blank" rel="noopener">Source Code <span>→</span></a></div>
         </div>
       </article>
 
-      <article class="project reveal" data-cat="api">
-        <div class="cover c4"><span class="label">Client project · Freelance</span>🌙</div>
+      <article class="project" data-cat="api">
+        <div class="cover c4"><span class="label">Client project · Freelance</span><span class="emoji">🌙</span></div>
         <div class="body">
           <h3>Dream Interpretation App</h3>
           <p>A production-ready app built and delivered for a freelance client, with REST API integration, local storage, dark / light mode, and Arabic &amp; English support.</p>
@@ -389,36 +202,36 @@
         </div>
       </article>
 
-      <article class="project reveal" data-cat="api">
-        <div class="cover c5"><span class="label">News</span>📰</div>
+      <article class="project" data-cat="api">
+        <div class="cover c5"><span class="label">News</span><span class="emoji">📰</span></div>
         <div class="body">
           <h3>News App</h3>
           <p>Latest headlines by category from NewsAPI — Business, Sports, Health, and Science — with search and in-app article reading.</p>
           <div class="tags"><span class="tag">BLoC / Cubit</span><span class="tag">Dio</span><span class="tag">Repository Pattern</span><span class="tag">WebView</span></div>
-          <div class="p-links"><a href="https://github.com/ali4hassan9ali2022/news" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Source Code</a></div>
+          <div class="p-links"><a href="https://github.com/ali4hassan9ali2022/news" target="_blank" rel="noopener">Source Code <span>→</span></a></div>
         </div>
       </article>
 
-      <article class="project reveal" data-cat="offline">
-        <div class="cover c6"><span class="label">Productivity · Live demo</span>✅</div>
+      <article class="project" data-cat="offline">
+        <div class="cover c6"><span class="label">Productivity · Live demo</span><span class="emoji">✅</span></div>
         <div class="body">
           <h3>To-Do App</h3>
           <p>An offline task manager with New, Done, and Archived lists, stored locally with SQLite. Also runs on the web — try it live!</p>
           <div class="tags"><span class="tag">BLoC / Cubit</span><span class="tag">SQLite</span><span class="tag">Flutter Web</span></div>
           <div class="p-links">
             <a href="https://ali4hassan9ali2022.github.io/to_do_app/" target="_blank" rel="noopener">▶ Live Demo</a>
-            <a href="https://github.com/ali4hassan9ali2022/to_do_app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Source Code</a>
+            <a href="https://github.com/ali4hassan9ali2022/to_do_app" target="_blank" rel="noopener">Source Code <span>→</span></a>
           </div>
         </div>
       </article>
 
-      <article class="project reveal" data-cat="api">
-        <div class="cover c7"><span class="label">Weather</span>🌤️</div>
+      <article class="project" data-cat="api">
+        <div class="cover c7"><span class="label">Weather</span><span class="emoji">🌤️</span></div>
         <div class="body">
           <h3>Weather App</h3>
           <p>Search any city and get today's weather — temperature, condition, and icon — from WeatherAPI.</p>
           <div class="tags"><span class="tag">BLoC / Cubit</span><span class="tag">Dio</span><span class="tag">REST API</span></div>
-          <div class="p-links"><a href="https://github.com/ali4hassan9ali2022/weather_app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Source Code</a></div>
+          <div class="p-links"><a href="https://github.com/ali4hassan9ali2022/weather_app" target="_blank" rel="noopener">Source Code <span>→</span></a></div>
         </div>
       </article>
     </div>
@@ -428,15 +241,17 @@
 <!-- ================= SKILLS ================= -->
 <section class="alt" id="skills">
   <div class="wrap">
-    <div class="eyebrow">Toolbox</div>
-    <h2>Skills &amp; Technologies</h2>
-    <div class="skills">
-      <div class="card skill-box reveal"><h3>📱 Mobile</h3><div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Android</span><span class="chip">iOS</span><span class="chip">Responsive UI</span><span class="chip">Flutter Web</span></div></div>
-      <div class="card skill-box reveal"><h3>🧠 State &amp; Architecture</h3><div class="chips"><span class="chip">BLoC / Cubit</span><span class="chip">Provider</span><span class="chip">Clean Architecture</span><span class="chip">MVVM</span><span class="chip">MVC</span><span class="chip">Repository Pattern</span></div></div>
-      <div class="card skill-box reveal"><h3>☁️ Backend &amp; Data</h3><div class="chips"><span class="chip">Firebase Auth</span><span class="chip">Cloud Firestore</span><span class="chip">Supabase</span><span class="chip">REST APIs</span><span class="chip">Dio</span><span class="chip">SQLite</span><span class="chip">Shared Preferences</span></div></div>
-      <div class="card skill-box reveal"><h3>🧰 Tools</h3><div class="chips"><span class="chip">Git &amp; GitHub</span><span class="chip">GoRouter</span><span class="chip">GetIt</span><span class="chip">Dartz</span><span class="chip">Image Picker</span></div></div>
-      <div class="card skill-box reveal"><h3>🌍 Localization</h3><div class="chips"><span class="chip">Arabic &amp; English</span><span class="chip">RTL layouts</span><span class="chip">Intl / ARB</span></div></div>
-      <div class="card skill-box reveal"><h3>✨ UX Details</h3><div class="chips"><span class="chip">Dark / Light mode</span><span class="chip">Shimmer loading</span><span class="chip">Onboarding flows</span><span class="chip">Animations</span></div></div>
+    <div class="reveal">
+      <div class="eyebrow">Toolbox</div>
+      <h2>Skills &amp; Technologies</h2>
+    </div>
+    <div class="skills" data-stagger>
+      <div class="card skill-box"><h3>📱 Mobile</h3><div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Android</span><span class="chip">iOS</span><span class="chip">Responsive UI</span><span class="chip">Flutter Web</span></div></div>
+      <div class="card skill-box"><h3>🧠 State &amp; Architecture</h3><div class="chips"><span class="chip">BLoC / Cubit</span><span class="chip">Provider</span><span class="chip">Clean Architecture</span><span class="chip">MVVM</span><span class="chip">MVC</span><span class="chip">Repository Pattern</span></div></div>
+      <div class="card skill-box"><h3>☁️ Backend &amp; Data</h3><div class="chips"><span class="chip">Firebase Auth</span><span class="chip">Cloud Firestore</span><span class="chip">Supabase</span><span class="chip">REST APIs</span><span class="chip">Dio</span><span class="chip">SQLite</span><span class="chip">Shared Preferences</span></div></div>
+      <div class="card skill-box"><h3>🧰 Tools</h3><div class="chips"><span class="chip">Git &amp; GitHub</span><span class="chip">GoRouter</span><span class="chip">GetIt</span><span class="chip">Dartz</span><span class="chip">Image Picker</span></div></div>
+      <div class="card skill-box"><h3>🌍 Localization</h3><div class="chips"><span class="chip">Arabic &amp; English</span><span class="chip">RTL layouts</span><span class="chip">Intl / ARB</span></div></div>
+      <div class="card skill-box"><h3>✨ UX Details</h3><div class="chips"><span class="chip">Dark / Light mode</span><span class="chip">Shimmer loading</span><span class="chip">Onboarding flows</span><span class="chip">Animations</span></div></div>
     </div>
   </div>
 </section>
@@ -444,9 +259,12 @@
 <!-- ================= EXPERIENCE ================= -->
 <section id="experience">
   <div class="wrap">
-    <div class="eyebrow">Journey</div>
-    <h2>Experience</h2>
+    <div class="reveal">
+      <div class="eyebrow">Journey</div>
+      <h2>Experience</h2>
+    </div>
     <div class="timeline">
+      <div class="timeline-fill" aria-hidden="true"></div>
       <div class="tl-item reveal">
         <div class="tl-head"><h3>Flutter Developer</h3><span class="tl-date">Sep 2025 – Present</span></div>
         <div class="tl-org">Aldrees Petroleum &amp; Transport Services Company · Full-time · Saudi Arabia</div>
@@ -457,7 +275,7 @@
           <li>Work with backend and business teams to deliver reliable features on time.</li>
         </ul>
       </div>
-      <div class="tl-item reveal">
+      <div class="tl-item reveal" style="--d:.12s">
         <div class="tl-head"><h3>Flutter Developer — Freelance</h3><span class="tl-date">Mar 2025 – Jun 2025</span></div>
         <div class="tl-org">Self-employed · Remote</div>
         <ul>
@@ -467,13 +285,13 @@
       </div>
     </div>
 
-    <div class="edu">
-      <div class="card reveal">
+    <div class="edu" data-stagger>
+      <div class="card">
         <div class="ico">🎓</div>
         <h3>B.Sc. in Computer Science</h3>
         <p>Modern Academy – Maadi, Cairo · 2021 – 2024</p>
       </div>
-      <div class="card reveal">
+      <div class="card">
         <div class="ico">📜</div>
         <h3>Certifications</h3>
         <ul class="cert-list">
@@ -511,42 +329,15 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year"></span> Ali Kasrawy · Flutter Developer</span>
-    <span>Built with ❤️ — <a href="#home" style="color:var(--accent)">Back to top ↑</a></span>
+    <span>© <span id="year">2026</span> Ali Kasrawy · Flutter Developer</span>
+    <span>Built with ❤️ — <a href="#home">Back to top ↑</a></span>
   </div>
 </footer>
 
-<script>
-  // Theme toggle (remembered per visitor)
-  const root = document.documentElement;
-  try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
-  document.getElementById("themeBtn").addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-  });
+<button class="to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 
-  // Mobile menu
-  const links = document.getElementById("links");
-  document.getElementById("menuBtn").addEventListener("click", () => links.classList.toggle("open"));
-  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
-
-  // Project filters
-  document.querySelectorAll(".filter").forEach(btn => btn.addEventListener("click", () => {
-    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    const f = btn.dataset.f;
-    document.querySelectorAll(".project").forEach(p => {
-      p.classList.toggle("hide", f !== "all" && !p.dataset.cat.split(" ").includes(f));
-    });
-  }));
-
-  // Reveal on scroll
-  const io = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { threshold: .12 }) : null;
-  document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
-
-  document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+<script src="js/script.js" defer></script>
 </body>
 </html>
