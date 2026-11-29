@@ -28,9 +28,9 @@
    * Uses View Transitions when the browser has them (real page in both layers),
    * and a full-screen overlay everywhere else, so the effect works in every browser.
    */
-  const OUT_MS = 900, IN_MS = 800;
-  const OUT_EASE = "cubic-bezier(.16, 1, .3, 1)";   // fast start, soft landing
-  const IN_EASE = "cubic-bezier(.7, 0, .84, 0)";    // slow start, then pulled in fast
+  const OUT_MS = 1400, IN_MS = 1300;
+  const OUT_EASE = "cubic-bezier(.45, .05, .25, 1)"; // eases in gently, glides out smoothly
+  const IN_EASE = "cubic-bezier(.55, 0, .35, 1)";    // smooth pull, softly sucked into the icon
   let switching = false;
 
   themeBtn.addEventListener("click", () => {
