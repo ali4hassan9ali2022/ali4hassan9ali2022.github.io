@@ -66,6 +66,9 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); font-weight: 800; letter-spacing: 
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 2; }
+/* Going back to light: the old (dark) layer sits on top and shrinks into the button */
+.vt-reverse::view-transition-old(root) { z-index: 2; }
+.vt-reverse::view-transition-new(root) { z-index: 1; }
 
 /* ---------- Scroll progress ---------- */
 .progress {

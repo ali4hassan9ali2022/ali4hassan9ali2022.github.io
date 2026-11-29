@@ -35,13 +35,24 @@
       return;
     }
 
+    // Like Telegram: dark grows OUT of the button, and shrinks back INTO it for light
+    const toDark = next === "dark";
+    root.classList.toggle("vt-reverse", !toDark);
+    const small = `circle(0px at ${x}px ${y}px)`;
+    const big = `circle(${radius}px at ${x}px ${y}px)`;
+
     const transition = document.startViewTransition(() => applyTheme(next));
     transition.ready.then(() => {
       root.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 700, easing: "cubic-bezier(.22, 1, .36, 1)", pseudoElement: "::view-transition-new(root)" }
+        { clipPath: toDark ? [small, big] : [big, small] },
+        {
+          duration: 650,
+          easing: toDark ? "cubic-bezier(.22, 1, .36, 1)" : "cubic-bezier(.65, 0, .35, 1)",
+          pseudoElement: toDark ? "::view-transition-new(root)" : "::view-transition-old(root)",
+        }
       );
     });
+    transition.finished.finally(() => root.classList.remove("vt-reverse"));
   });
   applyTheme(root.dataset.theme || "dark");
 
