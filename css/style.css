@@ -69,6 +69,11 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); font-weight: 800; letter-spacing: 
 /* Going back to light: the old (dark) layer sits on top and shrinks into the button */
 .vt-reverse::view-transition-old(root) { z-index: 2; }
 .vt-reverse::view-transition-new(root) { z-index: 1; }
+/* Fallback for browsers without View Transitions */
+.theme-overlay {
+  position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  background: #0a0d14;
+}
 
 /* ---------- Scroll progress ---------- */
 .progress {

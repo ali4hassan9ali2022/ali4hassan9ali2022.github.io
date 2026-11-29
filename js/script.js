@@ -21,38 +21,75 @@
     themeBtn.setAttribute("aria-label", theme === "light" ? "Switch to dark mode" : "Switch to light mode");
   }
 
-  themeBtn.addEventListener("click", (e) => {
+  /*
+   * Like Telegram:
+   *   → dark : the dark theme bursts OUT of the button and spreads over the page
+   *   → light: the dark theme gets SUCKED back INTO the button
+   * Uses View Transitions when the browser has them (real page in both layers),
+   * and a full-screen overlay everywhere else, so the effect works in every browser.
+   */
+  const OUT_MS = 900, IN_MS = 800;
+  const OUT_EASE = "cubic-bezier(.16, 1, .3, 1)";   // fast start, soft landing
+  const IN_EASE = "cubic-bezier(.7, 0, .84, 0)";    // slow start, then pulled in fast
+  let switching = false;
+
+  themeBtn.addEventListener("click", () => {
+    if (switching) return;
     const next = root.dataset.theme === "light" ? "dark" : "light";
+    const toDark = next === "dark";
 
-    // Start the circle from the click point (or the button centre for keyboard users)
+    // Always use the centre of the icon, so it really comes out of / goes into the button
     const rect = themeBtn.getBoundingClientRect();
-    const x = e.clientX || rect.left + rect.width / 2;
-    const y = e.clientY || rect.top + rect.height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 20;
+    const small = `circle(0px at ${x}px ${y}px)`;
+    const big = `circle(${radius}px at ${x}px ${y}px)`;
+    const frames = { clipPath: toDark ? [small, big] : [big, small] };
+    const timing = { duration: toDark ? OUT_MS : IN_MS, easing: toDark ? OUT_EASE : IN_EASE };
 
-    if (!document.startViewTransition || reduceMotion) {
-      applyTheme(next);
+    // Icon reaction
+    themeBtn.animate(
+      [{ transform: "scale(1)" }, { transform: "scale(.8) rotate(-30deg)" }, { transform: "scale(1)" }],
+      { duration: 500, easing: "cubic-bezier(.34, 1.56, .64, 1)" }
+    );
+
+    // Tab in the background: just switch
+    if (document.hidden) { applyTheme(next); return; }
+
+    switching = true;
+    const done = () => { switching = false; root.classList.remove("vt-reverse"); };
+
+    // 1) Modern browsers: View Transitions
+    if (document.startViewTransition) {
+      root.classList.toggle("vt-reverse", !toDark);
+      let applied = false;
+      const vt = document.startViewTransition(() => { applied = true; applyTheme(next); });
+      vt.ready.then(() => {
+        root.animate(frames, {
+          ...timing,
+          pseudoElement: toDark ? "::view-transition-new(root)" : "::view-transition-old(root)",
+        });
+      }).catch(() => {});
+      vt.finished.finally(done);
+      // Safety net: if the browser stalls, never leave the button stuck
+      setTimeout(() => {
+        if (!applied) { try { vt.skipTransition(); } catch (e) {} applyTheme(next); }
+        if (switching) done();
+      }, (toDark ? OUT_MS : IN_MS) + 600);
       return;
     }
 
-    // Like Telegram: dark grows OUT of the button, and shrinks back INTO it for light
-    const toDark = next === "dark";
-    root.classList.toggle("vt-reverse", !toDark);
-    const small = `circle(0px at ${x}px ${y}px)`;
-    const big = `circle(${radius}px at ${x}px ${y}px)`;
-
-    const transition = document.startViewTransition(() => applyTheme(next));
-    transition.ready.then(() => {
-      root.animate(
-        { clipPath: toDark ? [small, big] : [big, small] },
-        {
-          duration: 650,
-          easing: toDark ? "cubic-bezier(.22, 1, .36, 1)" : "cubic-bezier(.65, 0, .35, 1)",
-          pseudoElement: toDark ? "::view-transition-new(root)" : "::view-transition-old(root)",
-        }
-      );
-    });
-    transition.finished.finally(() => root.classList.remove("vt-reverse"));
+    // 2) Fallback: a dark overlay that grows out of / shrinks into the icon
+    const overlay = document.createElement("div");
+    overlay.className = "theme-overlay";
+    document.body.appendChild(overlay);
+    if (!toDark) applyTheme("light");          // light page waits underneath
+    const anim = overlay.animate(frames, { ...timing, fill: "forwards" });
+    anim.onfinish = () => {
+      if (toDark) applyTheme("dark");
+      requestAnimationFrame(() => { overlay.remove(); done(); });
+    };
   });
   applyTheme(root.dataset.theme || "dark");
 
